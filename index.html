@@ -372,7 +372,7 @@
     contributing to <a href="https://github.com/zephyrproject-rtos/zephyr">Zephyr</a>
     upstream, and somewhere in the middle of it got inspired to write my own
     RTOS from scratch, which turned into
-    <a href="https://github.com/vedantmalkar/AstraRTOS">AstraRTOS</a>.
+    <a href="https://github.com/SRA-VJTI/AstraRTOS">AstraRTOS</a>.
     i also tinker with UWBs and a bit of ROS on the side. i like reading,
     figuring things out, and writing about what i learn.
   </p>
@@ -393,7 +393,7 @@
         <span class="year">2026</span>
         <span>
           <span class="item-title">
-            <a href="https://github.com/vedantmalkar/AstraRTOS">AstraRTOS</a>
+            <a href="https://github.com/SRA-VJTI/AstraRTOS">AstraRTOS</a>
             <span class="repo-meta" id="astra-inline"></span>
           </span>
           <span class="item-desc">A minimal real-time operating system kernel written from scratch in C.</span>
@@ -487,7 +487,7 @@
     const inline = document.getElementById('astra-inline');
     if (!inline) return;
     try {
-      const r = await fetch('https://api.github.com/repos/vedantmalkar/AstraRTOS');
+      const r = await fetch('https://api.github.com/repos/SRA-VJTI/AstraRTOS');
       if (!r.ok) throw 0;
       const d = await r.json();
       const ago = (iso) => {
@@ -506,7 +506,7 @@
 
   (async () => {
     const list = document.getElementById('writings-list');
-    const api = 'https://api.github.com/repos/vedantmalkar/AstraRTOS/contents/docs/blogs';
+    const api = 'https://api.github.com/repos/SRA-VJTI/AstraRTOS/contents/docs/blogs';
     try {
       const res = await fetch(api);
       if (!res.ok) throw new Error('api');
@@ -527,7 +527,7 @@
     } catch (e) {
       list.innerHTML = `<li>
         <span class="year">astra</span>
-        <span><span class="item-title"><a href="https://github.com/vedantmalkar/AstraRTOS/tree/main/docs/blogs">see all on github</a></span></span>
+        <span><span class="item-title"><a href="https://github.com/SRA-VJTI/AstraRTOS/tree/main/docs/blogs">see all on github</a></span></span>
       </li>`;
     }
   })();
