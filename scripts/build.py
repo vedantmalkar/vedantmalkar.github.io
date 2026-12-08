@@ -1,0 +1,81 @@
+from datetime import datetime
+from html import escape
+from pathlib import Path
+import re
+import shutil
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = ROOT / "_site"
+FILENAME = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{2})_(\d{1,2})[:\-](\d{2})_(am|pm)\.txt", re.I)
+NOTEBOOK_LIST = re.compile(r'(<ul\b[^>]*\bclass="notebook-entries"[^>]*>).*?(</ul>)', re.S)
+
+
+def read_entries(root):
+    entries = []
+    for path in (root / "notebook").glob("*.txt"):
+        match = FILENAME.fullmatch(path.name)
+        if not match:
+            raise ValueError(f"{path.name}: use day.month.year_hour:minute_am.txt (or pm)")
+        day, month, year, hour, minute, period = match.groups()
+        if not 1 <= int(hour) <= 12:
+            raise ValueError(f"{path.name}: hour must be between 1 and 12")
+        hour24 = int(hour) % 12 + (12 if period.lower() == "pm" else 0)
+        try:
+            date = datetime(2000 + int(year), int(month), int(day), hour24, int(minute))
+        except ValueError as error:
+            raise ValueError(f"{path.name}: {error}") from error
+        text = path.read_text(encoding="utf-8").strip()
+        if not text:
+            raise ValueError(f"{path.name}: write a thought before publishing it")
+        entries.append((date, text, path.name))
+    entries.sort(reverse=True)
+    dates = [date for date, _, _ in entries]
+    if len(dates) != len(set(dates)):
+        raise ValueError("Two notebook files have the same date and time; give them distinct times")
+    return entries
+
+
+def build(root=ROOT, output=OUTPUT):
+    entries = read_entries(root)
+    homepage = (root / "index.html").read_text(encoding="utf-8")
+    if len(NOTEBOOK_LIST.findall(homepage)) != 1:
+        raise ValueError('index.html must contain one <ul class="notebook-entries"> list')
+    template = (root / "scripts" / "thought.html").read_text(encoding="utf-8")
+    pages = []
+    links = []
+    for date, text, _ in entries:
+        label = f"{date.day}.{date.month}.{date:%y}  {date.hour % 12 or 12}:{date:%M} {'am' if date.hour < 12 else 'pm'}"
+        filename = f"{date:%Y-%m-%d-%H%M}.html"
+        paragraphs = re.split(r"\n\s*\n", text)
+        body = "\n".join(f"      <p>{escape(paragraph)}</p>" for paragraph in paragraphs)
+        page = template.replace("{{DATE}}", date.isoformat(timespec="minutes")).replace("{{LABEL}}", label).replace("{{BODY}}", body)
+        pages.append((filename, page))
+        links.append(f'      <li><a href="notebook/{filename}"><time datetime="{date.isoformat(timespec="minutes")}">{label}</time></a></li>')
+    if not links:
+        links.append('      <li class="item-desc">nothing here yet.</li>')
+    homepage = NOTEBOOK_LIST.sub(
+        lambda match: match[1] + "\n" + "\n".join(links) + "\n    " + match[2],
+        homepage,
+    )
+
+    output.mkdir(parents=True, exist_ok=True)
+    notebook = output / "notebook"
+    notebook.mkdir(exist_ok=True)
+    for stale in notebook.glob("*.html"):
+        stale.unlink()
+    for source in root.iterdir():
+        if source.is_file() and (source.suffix.lower() in {".html", ".css", ".js", ".gif", ".jpg", ".jpeg", ".png", ".webp", ".svg", ".ico"} or source.name == "CNAME"):
+            shutil.copy2(source, output / source.name)
+    shutil.copy2(root / "notebook" / "style.css", notebook / "style.css")
+    (output / "index.html").write_text(homepage, encoding="utf-8")
+    for filename, page in pages:
+        (notebook / filename).write_text(page, encoding="utf-8")
+    (output / ".nojekyll").touch()
+    return len(entries)
+
+
+if __name__ == "__main__":
+    try:
+        print(f"Built {build()} notebook entries in {OUTPUT}")
+    except ValueError as error:
+        raise SystemExit(str(error))
