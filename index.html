@@ -240,6 +240,7 @@
     border-bottom: 1px solid var(--rule);
   }
   li:last-child { border-bottom: none; }
+  #writings-list > li:last-child { border-bottom: 1px solid var(--rule); }
   .year {
     width: 3.5rem;
     color: var(--muted);
@@ -429,9 +430,11 @@
 
   <hr>
 
-  <section>
+  <section id="writings">
     <h2>Writings</h2>
     <ul id="writings-list">
+    </ul>
+    <ul id="astra-writings-list">
       <li><span class="item-desc">loading&hellip;</span></li>
     </ul>
   </section>
@@ -518,7 +521,7 @@
   })();
 
   (async () => {
-    const list = document.getElementById('writings-list');
+    const list = document.getElementById('astra-writings-list');
     const api = 'https://api.github.com/repos/SRA-VJTI/AstraRTOS/contents/docs/blogs';
     try {
       const res = await fetch(api);

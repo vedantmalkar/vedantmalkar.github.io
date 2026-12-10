@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 import re
 import shutil
+from blogs import build_blogs
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "_site"
@@ -67,9 +68,10 @@ def build(root=ROOT, output=OUTPUT):
         if source.is_file() and (source.suffix.lower() in {".html", ".css", ".js", ".gif", ".jpg", ".jpeg", ".png", ".webp", ".svg", ".ico"} or source.name == "CNAME"):
             shutil.copy2(source, output / source.name)
     shutil.copy2(root / "notebook" / "style.css", notebook / "style.css")
-    (output / "index.html").write_text(homepage, encoding="utf-8")
     for filename, page in pages:
         (notebook / filename).write_text(page, encoding="utf-8")
+    homepage = build_blogs(root, output, homepage)
+    (output / "index.html").write_text(homepage, encoding="utf-8")
     (output / ".nojekyll").touch()
     return len(entries)
 

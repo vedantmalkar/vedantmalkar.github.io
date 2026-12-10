@@ -69,6 +69,32 @@ class NotebookBuildTests(unittest.TestCase):
         build(self.root, self.output)
         self.assertIn("2026-12-07-2200.html", (self.output / "index.html").read_text())
 
+    def test_blog_markdown_images_and_homepage_link(self):
+        folder = self.root / "blogs"
+        folder.mkdir()
+        shutil.copy2(ROOT / "blogs/style.css", folder / "style.css")
+        shutil.copy2(ROOT / "scripts/blog.html", self.root / "scripts/blog.html")
+        assets = folder / "assets"
+        assets.mkdir()
+        (assets / "register.png").write_bytes(b"reference image")
+        post = folder / "2026-12-10-test-spi.md"
+        post.write_text('# SPI & FIFO\n\nSet `SPIRXHALF`.\n\n```c\nif (bits < 256) {}\n```\n\n![Register diagram](assets/register.png)')
+        build(self.root, self.output)
+        home = (self.output / "index.html").read_text()
+        self.assertIn('href="blogs/2026-12-10-test-spi.html"', home)
+        self.assertIn('id="astra-writings-list"', home)
+        page = (self.output / "blogs/2026-12-10-test-spi.html").read_text()
+        self.assertIn('<code>SPIRXHALF</code>', page)
+        self.assertIn('<pre><code class="language-c">if (bits &lt; 256) {}', page)
+        self.assertIn('src="assets/register.png"', page)
+        self.assertIn('<title>SPI &amp; FIFO</title>', page)
+        self.assertIn('../index.html#writings', page)
+        self.assertTrue((self.output / "blogs/assets/register.png").exists())
+        post.unlink()
+        build(self.root, self.output)
+        self.assertNotIn('blogs/2026-12-10-test-spi.html', (self.output / "index.html").read_text())
+        self.assertFalse((self.output / "blogs/2026-12-10-test-spi.html").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

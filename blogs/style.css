@@ -1,0 +1,28 @@
+@import url('../notebook/style.css');
+
+article p:not(.entry-date) { white-space: normal; }
+article { overflow-wrap: anywhere; }
+h1, h2, h3 { font-size: inherit; font-weight: normal; margin: 0 0 1.2rem; line-height: inherit; }
+ol, ul { padding-left: 1.5rem; }
+li { margin: 0.35rem 0; }
+code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.82em;
+  background: var(--rule);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+pre {
+  padding: 1.1rem;
+  margin: 1.5rem 0;
+  background: var(--rule);
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+figure { margin: 2rem 0; }
+figure img, article > p > img { display: block; width: 100%; height: auto; border-radius: 4px; }
+figure a { display: block; }
+blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--accent); color: var(--muted); }
