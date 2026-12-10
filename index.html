@@ -455,7 +455,12 @@
     <ul id="writings-list">
     </ul>
     <ul id="astra-writings-list">
-      <li><span class="item-desc">loading&hellip;</span></li>
+      <li><span class="year">astra</span><span><span class="item-title"><a href="https://github.com/SRA-VJTI/AstraRTOS/blob/main/docs/blogs/uart.md">Uart</a></span></span></li>
+      <li><span class="year">astra</span><span><span class="item-title"><a href="https://github.com/SRA-VJTI/AstraRTOS/blob/main/docs/blogs/task-control-block.md">Task Control Block</a></span></span></li>
+      <li><span class="year">astra</span><span><span class="item-title"><a href="https://github.com/SRA-VJTI/AstraRTOS/blob/main/docs/blogs/system-init.md">System Init</a></span></span></li>
+      <li><span class="year">astra</span><span><span class="item-title"><a href="https://github.com/SRA-VJTI/AstraRTOS/blob/main/docs/blogs/mutex.md">Mutex</a></span></span></li>
+      <li><span class="year">astra</span><span><span class="item-title"><a href="https://github.com/SRA-VJTI/AstraRTOS/blob/main/docs/blogs/mpu.md">Mpu</a></span></span></li>
+      <li><span class="year">astra</span><span><span class="item-title"><a href="https://github.com/SRA-VJTI/AstraRTOS/blob/main/docs/blogs/gpio-driver.md">Gpio Driver</a></span></span></li>
     </ul>
   </section>
 
@@ -549,7 +554,7 @@
       const files = (await res.json())
         .filter(f => f.name.endsWith('.md'))
         .sort((a, b) => b.name.localeCompare(a.name));
-      if (!files.length) { list.innerHTML = '<li><span class="item-desc">nothing yet.</span></li>'; return; }
+      if (!files.length) return;
       list.innerHTML = files.map(f => {
         const title = f.name
           .replace(/\.md$/, '')
@@ -560,12 +565,7 @@
           <span><span class="item-title"><a href="${f.html_url}">${title}</a></span></span>
         </li>`;
       }).join('');
-    } catch (e) {
-      list.innerHTML = `<li>
-        <span class="year">astra</span>
-        <span><span class="item-title"><a href="https://github.com/SRA-VJTI/AstraRTOS/tree/main/docs/blogs">see all on github</a></span></span>
-      </li>`;
-    }
+    } catch (e) {}
   })();
 </script>
 
