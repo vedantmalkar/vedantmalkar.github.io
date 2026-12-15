@@ -45,6 +45,22 @@ body.doom {
 
 .doom .dust span { background: #b0d975; }
 
+.doom-player {
+  display: block;
+  margin-top: 2rem;
+  padding: 0.45rem 0.7rem;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.doom-player:hover { border-color: var(--accent); }
+.doom-player:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
 @keyframes doom-arrive {
   from { background-color: #1e1b17; }
   to { background-color: var(--bg); }

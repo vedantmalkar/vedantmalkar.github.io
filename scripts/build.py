@@ -60,18 +60,21 @@ def build(root=ROOT, output=OUTPUT):
             "LABEL": label,
             "BODY": body,
             "THEME_ATTR": ' class="doom"' if theme else "",
-            "THEME_STYLES": '<link rel="stylesheet" href="assets/doom.css">' if theme else "",
+            "THEME_STYLES": '<link rel="stylesheet" href="assets/doom.css">\n  <script src="assets/doom-player.js" defer></script>' if theme else "",
             "BACKDROP": '<div class="doom-backdrop" aria-hidden="true"><div class="doom-mask"></div></div>' if theme else "",
         }
         page = re.sub(r"\{\{(DATE|LABEL|BODY|THEME_ATTR|THEME_STYLES|BACKDROP)\}\}", lambda match: values[match[1]], template)
         pages.append((filename, page))
-        links.append(f'      <li><a href="notebook/{filename}"><time datetime="{date.isoformat(timespec="minutes")}">{label}</time></a></li>')
+        music = ' data-doom-entry' if theme else ""
+        links.append(f'      <li><a href="notebook/{filename}"{music}><time datetime="{date.isoformat(timespec="minutes")}">{label}</time></a></li>')
     if not links:
         links.append('      <li class="item-desc">nothing here yet.</li>')
     homepage = NOTEBOOK_LIST.sub(
         lambda match: match[1] + "\n" + "\n".join(links) + "\n    " + match[2],
         homepage,
     )
+    if any('data-doom-entry' in link for link in links):
+        homepage = homepage.replace('</body>', '<script src="notebook/assets/doom-player.js" defer></script>\n</body>')
 
     output.mkdir(parents=True, exist_ok=True)
     notebook = output / "notebook"

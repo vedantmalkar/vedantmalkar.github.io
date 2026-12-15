@@ -71,14 +71,20 @@ class NotebookBuildTests(unittest.TestCase):
         ordinary = (self.output / "notebook/2026-12-14-2231.html").read_text()
         self.assertIn('<body class="doom">', special)
         self.assertIn('href="assets/doom.css"', special)
+        self.assertIn('src="assets/doom-player.js"', special)
         self.assertIn('class="doom-backdrop" aria-hidden="true"', special)
         self.assertIn('class="doom-mask"', special)
         self.assertIn('<p>ALL CAPS</p>', special)
         self.assertNotIn('class="doom"', ordinary)
         self.assertNotIn('doom-mask', ordinary)
         self.assertNotIn('assets/doom.css', ordinary)
+        self.assertNotIn('assets/doom-player.js', ordinary)
         self.assertNotIn('{{', ordinary)
         self.assertTrue((self.output / "notebook/assets/doom-mask.svg").exists())
+        self.assertTrue((self.output / "notebook/assets/all-caps.m4a").exists())
+        homepage = (self.output / "index.html").read_text()
+        self.assertEqual(homepage.count(' data-doom-entry'), 1)
+        self.assertIn('src="notebook/assets/doom-player.js"', homepage)
 
     def test_build_without_html_comments(self):
         import re
