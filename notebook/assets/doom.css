@@ -1,0 +1,70 @@
+:root {
+  --bg: #092819;
+  --text: #e5edd5;
+  --muted: #8da981;
+  --accent: #b0d975;
+  --rule: #23432a;
+  color-scheme: dark;
+}
+
+body.doom {
+  isolation: isolate;
+  animation: doom-arrive 1s ease both;
+}
+
+.doom::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 72% 52%, #34712b33, transparent 65%);
+}
+
+.doom-backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.doom-mask {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(65vw, 540px);
+  height: min(78vw, 650px);
+  background: url('doom-mask.svg') center / contain no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate(-12%, -36%) rotate(-9deg);
+  animation: doom-float 28s ease-in-out infinite alternate;
+}
+
+.doom .dust span { background: #b0d975; }
+
+@keyframes doom-arrive {
+  from { background-color: #1e1b17; }
+  to { background-color: var(--bg); }
+}
+
+@keyframes doom-float {
+  from { transform: translate(-12%, -36%) rotate(-9deg); }
+  to { transform: translate(-30%, -52%) rotate(7deg); }
+}
+
+@media (max-width: 520px) {
+  .doom-mask {
+    width: 90vw;
+    height: 108vw;
+    left: 30%;
+    top: 60%;
+    opacity: 0.12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.doom, .doom-mask { animation: none; }
+}

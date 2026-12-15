@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 import re
 import shutil
+import json
 from blogs import build_blogs
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,14 +43,27 @@ def build(root=ROOT, output=OUTPUT):
     if len(NOTEBOOK_LIST.findall(homepage)) != 1:
         raise ValueError('index.html must contain one <ul class="notebook-entries"> list')
     template = (root / "scripts" / "thought.html").read_text(encoding="utf-8")
+    theme_file = root / "notebook" / "themes.json"
+    themes = json.loads(theme_file.read_text(encoding="utf-8")) if theme_file.exists() else {}
     pages = []
     links = []
-    for date, text, _ in entries:
+    for date, text, source_name in entries:
         label = f"{date.day}.{date.month}.{date:%y}  {date.hour % 12 or 12}:{date:%M} {'am' if date.hour < 12 else 'pm'}"
         filename = f"{date:%Y-%m-%d-%H%M}.html"
         paragraphs = re.split(r"\n\s*\n", text)
         body = "\n".join(f"      <p>{escape(paragraph)}</p>" for paragraph in paragraphs)
-        page = template.replace("{{DATE}}", date.isoformat(timespec="minutes")).replace("{{LABEL}}", label).replace("{{BODY}}", body)
+        theme = themes.get(source_name, "")
+        if theme not in {"", "doom"}:
+            raise ValueError(f"{source_name}: unknown notebook theme {theme!r}")
+        values = {
+            "DATE": date.isoformat(timespec="minutes"),
+            "LABEL": label,
+            "BODY": body,
+            "THEME_ATTR": ' class="doom"' if theme else "",
+            "THEME_STYLES": '<link rel="stylesheet" href="assets/doom.css">' if theme else "",
+            "BACKDROP": '<div class="doom-backdrop" aria-hidden="true"><div class="doom-mask"></div></div>' if theme else "",
+        }
+        page = re.sub(r"\{\{(DATE|LABEL|BODY|THEME_ATTR|THEME_STYLES|BACKDROP)\}\}", lambda match: values[match[1]], template)
         pages.append((filename, page))
         links.append(f'      <li><a href="notebook/{filename}"><time datetime="{date.isoformat(timespec="minutes")}">{label}</time></a></li>')
     if not links:
@@ -68,6 +82,9 @@ def build(root=ROOT, output=OUTPUT):
         if source.is_file() and (source.suffix.lower() in {".html", ".css", ".js", ".gif", ".jpg", ".jpeg", ".png", ".webp", ".svg", ".ico"} or source.name == "CNAME"):
             shutil.copy2(source, output / source.name)
     shutil.copy2(root / "notebook" / "style.css", notebook / "style.css")
+    assets = root / "notebook" / "assets"
+    if assets.exists():
+        shutil.copytree(assets, notebook / "assets", dirs_exist_ok=True)
     for filename, page in pages:
         (notebook / filename).write_text(page, encoding="utf-8")
     homepage = build_blogs(root, output, homepage)

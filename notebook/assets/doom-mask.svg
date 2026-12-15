@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" fill="none">
+  <defs>
+    <linearGradient id="metal" x1="75" y1="60" x2="325" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e8eedb"/>
+      <stop offset=".28" stop-color="#8da384"/>
+      <stop offset=".48" stop-color="#dce5d0"/>
+      <stop offset=".7" stop-color="#667c60"/>
+      <stop offset="1" stop-color="#b8c8a7"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="182" y1="90" x2="220" y2="290" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0f4e3"/>
+      <stop offset="1" stop-color="#75906a"/>
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" d="M200 20C151 44 102 76 80 120C55 156 51 199 62 243L81 300H108L129 451L169 440L143 322Q200 309 257 322L231 440L271 451L292 300H319L338 243C349 199 345 156 320 120C298 76 249 44 200 20ZM82 190Q122 168 180 170L173 218Q124 260 85 226ZM318 190Q278 168 220 170L227 218Q276 260 315 226Z" fill="url(#metal)" stroke="#cbd9ba" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M200 35L200 140M83 120Q135 95 189 151Q200 173 211 151Q265 95 317 120" stroke="#4b6043" stroke-width="5" stroke-linecap="round"/>
+  <path d="M72 184Q117 140 175 160L191 173M328 184Q283 140 225 160L209 173" stroke="#e6edd6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M82 190Q122 168 180 170L173 218Q124 260 85 226ZM318 190Q278 168 220 170L227 218Q276 260 315 226Z" stroke="#405539" stroke-width="4"/>
+  <path d="M186 171L214 171L224 266L200 291L176 266Z" fill="url(#ridge)" stroke="#536d46" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M184 238L200 250L216 238M200 250V283" stroke="#dce6cd" stroke-width="2"/>
+  <path d="M189 256L194 264M211 256L206 264" stroke="#1b301b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84 263L126 257L147 317M316 263L274 257L253 317" stroke="#e2ebd1" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M113 270L140 434M287 270L260 434M145 317Q200 299 255 317" stroke="#425b38" stroke-width="5"/>
+  <path d="M124 282L150 432M276 282L250 432" stroke="#e5edd6" stroke-width="2"/>
+  <g fill="#ceddbd" stroke="#4a6440" stroke-width="2">
+    <circle cx="65" cy="179" r="5"/>
+    <circle cx="335" cy="179" r="5"/>
+  </g>
+</svg>

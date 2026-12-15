@@ -61,6 +61,25 @@ class NotebookBuildTests(unittest.TestCase):
         build(self.root, self.output)
         self.assertIn("nothing here yet.", (self.output / "index.html").read_text())
 
+    def test_doom_theme_only_applies_to_selected_note(self):
+        shutil.copy2(ROOT / "notebook/themes.json", self.root / "notebook/themes.json")
+        shutil.copytree(ROOT / "notebook/assets", self.root / "notebook/assets")
+        self.note("15.12.26_10:31_pm.txt", "ALL CAPS\n\n- MFDOOM")
+        self.note("14.12.26_10:31_pm.txt", "also thinking about MFDOOM")
+        build(self.root, self.output)
+        special = (self.output / "notebook/2026-12-15-2231.html").read_text()
+        ordinary = (self.output / "notebook/2026-12-14-2231.html").read_text()
+        self.assertIn('<body class="doom">', special)
+        self.assertIn('href="assets/doom.css"', special)
+        self.assertIn('class="doom-backdrop" aria-hidden="true"', special)
+        self.assertIn('class="doom-mask"', special)
+        self.assertIn('<p>ALL CAPS</p>', special)
+        self.assertNotIn('class="doom"', ordinary)
+        self.assertNotIn('doom-mask', ordinary)
+        self.assertNotIn('assets/doom.css', ordinary)
+        self.assertNotIn('{{', ordinary)
+        self.assertTrue((self.output / "notebook/assets/doom-mask.svg").exists())
+
     def test_build_without_html_comments(self):
         import re
         source = self.root / "index.html"
