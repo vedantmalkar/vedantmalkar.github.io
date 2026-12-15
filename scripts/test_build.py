@@ -86,6 +86,20 @@ class NotebookBuildTests(unittest.TestCase):
         self.assertEqual(homepage.count(' data-doom-entry'), 1)
         self.assertIn('src="notebook/assets/doom-player.js"', homepage)
 
+    def test_sunrise_theme_has_no_doom_player(self):
+        shutil.copy2(ROOT / "notebook/themes.json", self.root / "notebook/themes.json")
+        shutil.copytree(ROOT / "notebook/assets", self.root / "notebook/assets")
+        self.note("14.12.26_12:34_pm.txt", "the world getting its light back")
+        build(self.root, self.output)
+        page = (self.output / "notebook/2026-12-14-1234.html").read_text()
+        self.assertIn('<body class="sunrise">', page)
+        self.assertIn('href="assets/sunrise.css"', page)
+        self.assertIn('class="sunrise-sun"', page)
+        self.assertNotIn('doom-player.js', page)
+        self.assertNotIn('doom-mask', page)
+        self.assertTrue((self.output / "notebook/assets/sunrise.css").exists())
+        self.assertNotIn('data-doom-entry', (self.output / "index.html").read_text())
+
     def test_build_without_html_comments(self):
         import re
         source = self.root / "index.html"

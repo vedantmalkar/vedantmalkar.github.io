@@ -53,19 +53,26 @@ def build(root=ROOT, output=OUTPUT):
         paragraphs = re.split(r"\n\s*\n", text)
         body = "\n".join(f"      <p>{escape(paragraph)}</p>" for paragraph in paragraphs)
         theme = themes.get(source_name, "")
-        if theme not in {"", "doom"}:
+        if theme not in {"", "doom", "sunrise"}:
             raise ValueError(f"{source_name}: unknown notebook theme {theme!r}")
+        theme_styles = f'<link rel="stylesheet" href="assets/{theme}.css">' if theme else ""
+        backdrop = ""
+        if theme == "doom":
+            theme_styles += '\n  <script src="assets/doom-player.js" defer></script>'
+            backdrop = '<div class="doom-backdrop" aria-hidden="true"><div class="doom-mask"></div></div>'
+        elif theme == "sunrise":
+            backdrop = '<div class="sunrise-backdrop" aria-hidden="true"><div class="sunrise-sun"></div><div class="sunrise-horizon"></div></div>'
         values = {
             "DATE": date.isoformat(timespec="minutes"),
             "LABEL": label,
             "BODY": body,
-            "THEME_ATTR": ' class="doom"' if theme else "",
-            "THEME_STYLES": '<link rel="stylesheet" href="assets/doom.css">\n  <script src="assets/doom-player.js" defer></script>' if theme else "",
-            "BACKDROP": '<div class="doom-backdrop" aria-hidden="true"><div class="doom-mask"></div></div>' if theme else "",
+            "THEME_ATTR": f' class="{theme}"' if theme else "",
+            "THEME_STYLES": theme_styles,
+            "BACKDROP": backdrop,
         }
         page = re.sub(r"\{\{(DATE|LABEL|BODY|THEME_ATTR|THEME_STYLES|BACKDROP)\}\}", lambda match: values[match[1]], template)
         pages.append((filename, page))
-        music = ' data-doom-entry' if theme else ""
+        music = ' data-doom-entry' if theme == "doom" else ""
         links.append(f'      <li><a href="notebook/{filename}"{music}><time datetime="{date.isoformat(timespec="minutes")}">{label}</time></a></li>')
     if not links:
         links.append('      <li class="item-desc">nothing here yet.</li>')

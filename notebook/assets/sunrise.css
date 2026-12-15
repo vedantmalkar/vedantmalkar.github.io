@@ -1,0 +1,65 @@
+:root {
+  --bg: #1b1b20;
+  --text: #ece6dc;
+  --muted: #a79b8f;
+  --accent: #dea78b;
+  --rule: #34302e;
+  color-scheme: dark;
+}
+
+.sunrise-backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 72% 82%, #d78b4d22, transparent 55%),
+    linear-gradient(to top, #aa615817, transparent 65%);
+  animation: dawn-glow 16s ease-out both;
+}
+
+.sunrise-sun {
+  position: absolute;
+  left: 72%;
+  bottom: calc(20vh - clamp(55px, 8vw, 110px));
+  width: clamp(110px, 16vw, 220px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#edc594, #cf7f61);
+  opacity: 0.24;
+  box-shadow: 0 0 75px 25px #df995320;
+  transform: translateX(-50%);
+  animation: sunrise 16s cubic-bezier(0.2, 0.6, 0.35, 1) both;
+}
+
+.sunrise-horizon {
+  position: absolute;
+  inset: auto 0 0;
+  height: 20vh;
+  background: linear-gradient(#1b1b20f5, #1b1b20);
+}
+
+.sunrise-horizon::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(to right, transparent 25%, #e5ad7e30 72%, transparent);
+}
+
+.sunrise .dust span { background: #e6bb92; }
+
+@keyframes sunrise {
+  from { opacity: 0; transform: translate(-50%, 10vh); }
+  to { opacity: 0.24; transform: translate(-50%, 0); }
+}
+
+@keyframes dawn-glow {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunrise-backdrop, .sunrise-sun { animation: none; }
+}
